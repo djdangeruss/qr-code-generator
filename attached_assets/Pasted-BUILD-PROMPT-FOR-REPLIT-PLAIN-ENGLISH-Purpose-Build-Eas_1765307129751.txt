@@ -1,0 +1,285 @@
+BUILD PROMPT FOR REPLIT (PLAIN ENGLISH)
+
+Purpose:
+
+Build "EasyQR Accounts": a simple multi-user QR code creator for people who want to quickly make and manage QR codes after registering with basic details.
+
+What the user can do (MVP):
+
+Register and sign in with full name, email, phone number, password, and password confirmation (all fields required).
+
+Create QR codes with a title, target content (URL or plain text), and simple style options (size and colors), and see a live preview.
+
+View a list of their own QR codes, download them as images, and delete them with confirmation.
+
+Pages & Navigation:
+
+Sign In (Landing) Page:
+
+Shown on app load.
+
+Sections:
+
+Header with app name and short subtitle.
+
+Sign-in form with fields: Email, Password.
+
+Buttons/links:
+
+"Sign In" (primary).
+
+Text link: "Create an account" that opens the Registration page.
+
+If the user is already signed in, redirect them to the Dashboard.
+
+Registration Page:
+
+Reached from "Create an account" link on the Sign In page.
+
+Form fields (all required):
+
+Full Name
+
+Email
+
+Phone Number
+
+Password
+
+Confirm Password (re-enter password)
+
+Buttons:
+
+"Create Account" (primary).
+
+Text link: "Back to Sign In".
+
+Validation rules:
+
+All fields are mandatory (no field can be left empty).
+
+Email must look like a valid email address.
+
+Password must have at least 8 characters.
+
+Confirm Password must match Password.
+
+Email must be unique; if already registered, show an error.
+
+On success:
+
+Automatically sign the user in and take them to the Dashboard.
+
+Dashboard (My QR Codes):
+
+Accessible only if the user is signed in.
+
+Top bar:
+
+App name on the left.
+
+On the right: "Hello, <First Name>" and buttons "New QR Code" and "Log Out".
+
+Main content:
+
+If the user has no QR codes yet, show an empty state message and a "New QR Code" button.
+
+If they have QR codes, show a list/table with:
+
+Title
+
+Type (URL or Text)
+
+Created date
+
+Status badge (e.g., "Active")
+
+Action buttons: "View / Download", "Delete"
+
+"New QR Code" opens the QR Builder page.
+
+QR Builder Page (Create QR Code):
+
+Reached from the "New QR Code" button on the Dashboard.
+
+Form fields:
+
+QR Title* (short label the user can recognize)
+
+QR Type* (radio or dropdown): options "URL" or "Text"
+
+Target Content*:
+
+If Type = URL, show a "Website URL" field.
+
+If Type = Text, show a "Text Content" field.
+
+Size (dropdown): "Small", "Medium" (default), "Large"
+
+Foreground Color (QR color): default black.
+
+Background Color: default white.
+
+Right side or below the form:
+
+Live preview box showing the QR code as the user types.
+
+Buttons:
+
+"Save QR Code" (primary).
+
+"Cancel" (returns to Dashboard without saving).
+
+After saving:
+
+Show a success message.
+
+Return to Dashboard with new QR code appearing in the list.
+
+View / Download QR Code (can be a simple modal or page):
+
+Shows:
+
+QR Title
+
+The generated QR image at a reasonable size.
+
+Buttons:
+
+"Download PNG"
+
+"Back to Dashboard"
+
+Data to remember:
+
+User:
+
+Fields: id, fullName, email, phoneNumber, passwordHash, createdAt.
+
+Required fields for registration: fullName, email, phoneNumber, password, confirmPassword.
+
+Email must be unique.
+
+Password should be stored securely (hashed, not plain text).
+
+QRCode:
+
+Fields: id, ownerUserId, title, type ("URL" or "Text"), content, size ("Small" | "Medium" | "Large"), foregroundColor, backgroundColor, isActive, createdAt, updatedAt.
+
+Required: ownerUserId, title, type, content.
+
+Each user should only ever see and manage QR codes where QRCode.ownerUserId matches their user id.
+
+Start with example records so the app looks real on first run:
+
+One demo user with a few QR codes (see Starter Content below).
+
+Rules & Limits:
+
+Registration:
+
+All registration fields are mandatory: Full Name, Email, Phone Number, Password, Confirm Password.
+
+Show a clear error message if any required field is missing.
+
+Password and Confirm Password must match or show a specific error: "Passwords do not match."
+
+Email must be unique; show: "An account with this email already exists." if duplicate.
+
+Phone number is stored as text (allow digits, spaces, +, -, parentheses).
+
+Sign In:
+
+Require valid email and password.
+
+Show a generic error for invalid combination: "Incorrect email or password."
+
+QR Creation:
+
+Title, Type, and Content fields are required.
+
+If Type is URL, validate that content looks like a URL (starts with http:// or https://); otherwise show an error.
+
+Content length limit: up to 500 characters.
+
+Max 100 QR codes per user; if user tries to create more, show an error: "You’ve reached the limit of 100 QR codes."
+
+Deletion:
+
+Always show a confirmation dialog: "Are you sure you want to delete this QR code? This cannot be undone."
+
+Errors:
+
+Use friendly, plain error messages near the relevant fields.
+
+Performance:
+
+Listing and previewing up to 100 QR codes per user should remain fast.
+
+Safety & Access:
+
+Authentication:
+
+Use built-in registration and sign-in forms with email and password.
+
+Do NOT use Replit’s own integration login or external OAuth; all login is handled within this app.
+
+Access:
+
+Only signed-in users can view the Dashboard, create, view, and delete QR codes.
+
+Users must not be able to see or modify other users’ QR codes.
+
+Password handling:
+
+Store passwords in a safe, hashed way and never show them back to the user once saved.
+
+Log Out:
+
+Provide a "Log Out" button on the Dashboard that returns the user to the Sign In page and clears their session.
+
+Look & Feel:
+
+Clean, modern, and readable layout with plenty of spacing.
+
+Simple top bar with the app name on the left and user/account actions on the right.
+
+Use a clear primary color for main actions like "Sign In", "Create Account", and "New QR Code".
+
+Forms:
+
+Each field with a label, placeholder, and small helper text if needed.
+
+Show validation errors directly under the relevant field.
+
+QR list:
+
+Use a simple table or card list with clear titles and action buttons.
+
+Sample Text & Labels:
+
+App name: "EasyQR Accounts"
+
+Tagline: "Create and manage QR codes in seconds."
+
+Sign In button: "Sign In"
+
+Registration main button: "Create Account"
+
+New QR button: "New QR Code"
+
+Empty state message on Dashboard: "You don’t have any QR codes yet — click “New QR Code” to create your first one."
+
+Success toast after saving QR: "QR code saved."
+
+Success toast after registration: "Account created — welcome!"
+
+Error message for missing fields: "Please fill in all required fields."
+
+Error message for password mismatch: "Passwords do not match."
+
+Error message for invalid login: "Incorrect email or password — please try again."
+
+Delete confirmation question: "Are you sure you want to delete this QR code?"
+
+Download button label: "Download PNG"
